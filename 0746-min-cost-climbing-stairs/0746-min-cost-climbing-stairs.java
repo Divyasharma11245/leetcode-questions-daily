@@ -1,15 +1,13 @@
 class Solution {
-    private int func(int idx, int cost[], int dp[]){
-        if(idx==0||idx==1) return 0;
-        if(dp[idx]!=-1) return dp[idx];
-        int left = func(idx-1, cost, dp)+cost[idx-1];
-        int right = func(idx-2, cost, dp)+cost[idx-2];
-        return dp[idx] = Math.min(left, right);   
-    }
     public int minCostClimbingStairs(int[] cost) {
         int n = cost.length;
         int dp[] = new int[n+1];
-        Arrays.fill(dp, -1);
-        return func(cost.length, cost, dp);
+        dp[0] = 0;
+        dp[1] = 0;
+        for(int i = 2; i<=n; i++){
+            int ans = Math.min(dp[i-1]+cost[i-1], dp[i-2]+cost[i-2]);
+            dp[i] = ans;
+        }
+        return dp[n];
     }
 }
