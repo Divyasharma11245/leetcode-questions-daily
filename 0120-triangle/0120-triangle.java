@@ -9,18 +9,19 @@ class Solution {
     }
     public int minimumTotal(List<List<Integer>> triangle) {
         n = triangle.size();
-        int dp[][]=new int[n][n];
+        int front[]=new int[n];
          for(int j = 0; j < n; j++) {
-            dp[n-1][j] = triangle.get(n-1).get(j);
+           front[j] = triangle.get(n-1).get(j);
         }
         for(int i=n-2; i>=0; i--){
+            int curr[] = new int[n];
             for(int j = 0; j <= i; j++){
-                if(i==n-1) dp[i][j]=triangle.get(i).get(j);
-                int p1=triangle.get(i).get(j)+dp[i+1][j];
-                int p2=triangle.get(i).get(j)+dp[i+1][j+1];
-                dp[i][j]=Math.min(p1, p2);
+                int p1=triangle.get(i).get(j)+front[j];
+                int p2=triangle.get(i).get(j)+front[j+1];
+               curr[j]=Math.min(p1, p2);
             }
+            front=curr;
         }
-        return dp[0][0];
+        return front[0];
     }
 }
