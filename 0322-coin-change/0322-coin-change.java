@@ -1,27 +1,28 @@
 class Solution {
-    public int coinChange(int[] coins, int amount) {
-        int n = coins.length;
-        int dp[][] = new int[n+1][amount+1];
-        
-        int INF = 1000000000;
-
-        for (int i = 0; i <= n; i++) {
-            Arrays.fill(dp[i], INF);
-        }
-
-        for (int i = 0; i <= n; i++)
-            dp[i][0] = 0;
-
-        for(int i = 1; i<=n; i++){
-            for(int j = 1; j<=amount; j++){
-                if(coins[i-1]<=j){
-                   dp[i][j] = Math.min(1+dp[i][j-coins[i-1]], dp[i-1][j]);
-                }else{
-                    dp[i][j] = dp[i-1][j];
-                }
+    private long solve(int idx, int amount, int coins[], long dp[][]){
+        if(idx==0){
+            if(amount%coins[idx]==0){
+                return amount/coins[idx];
+            }else{
+                return Integer.MAX_VALUE;
             }
         }
-        if(dp[n][amount]==INF) return -1;
-        return dp[n][amount];
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+        long notTake = solve(idx-1, amount, coins, dp);
+        long take = Integer.MAX_VALUE;
+        if(coins[idx]<=amount){
+            take = 1+solve(idx, amount-coins[idx], coins, dp);
+        }
+        return dp[idx][amount] = Math.min(take, notTake);
+    } 
+    public int coinChange(int[] coins, int amount) {
+        int n = coins.length;
+        long dp[][] = new long[n][amount+1];
+        for(int i = 0; i<n; i++){
+            Arrays.fill(dp[i], -1);
+        }
+        long ans = solve(n-1, amount, coins, dp);
+        if(ans==Integer.MAX_VALUE) return -1;
+        return (int)ans;
     }
 }
